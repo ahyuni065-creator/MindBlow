@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kesehatan Mental — Modern</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="color-scheme" content="light dark">
+</head>
+<body class="theme-mint">
+
+  <header class="site-header" id="main-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Kesehatan Mental</h1>
+        <p class="tag">Peduli. Mendengar. Melangkah.</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#pencegahan">Pencegahan</a></li>
+          <li><a href="#tanda">Tanda</a></li>
+          <li><a href="#mengatasi">Mengatasi</a></li>
+          <li><a href="#angket">Tes</a></li>
+          <li><a href="#quotes">Ruang Cerita</a></li>
+        </ul>
+      </nav>
+
+      <div class="meta-controls">
+        <label class="theme-label" for="theme-select">Tema</label>
+        <select id="theme-select" aria-label="Pilih tema warna">
+          <option value="mint">Mint-Purple (Default)</option>
+          <option value="pink">Pastel Pink</option>
+          <option value="blue">Pastel Blue</option>
+          <option value="purple">Pastel Purple</option>
+          <option value="rainbow">Gradient Rainbow</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="pencegahan" class="panel">
+      <h2>Cara Pencegahan Gangguan Mental</h2>
+      <ul class="simple-list">
+        <li>Menjaga keseimbangan antara pekerjaan dan istirahat.</li>
+        <li>Berolahraga secara teratur.</li>
+        <li>Menjaga pola makan sehat dan tidur cukup.</li>
+        <li>Berbicara dengan orang yang dipercaya saat menghadapi stres.</li>
+        <li>Hindari konsumsi alkohol dan narkoba.</li>
+      </ul>
+    </section>
+
+    <section id="tanda" class="panel">
+      <h2>Tanda-tanda Gangguan Mental</h2>
+      <ul class="simple-list">
+        <li>Merasa sedih atau cemas berkepanjangan.</li>
+        <li>Kehilangan minat terhadap aktivitas yang disukai.</li>
+        <li>Perubahan nafsu makan atau pola tidur.</li>
+        <li>Sulit berkonsentrasi.</li>
+        <li>Menarik diri dari lingkungan sosial.</li>
+      </ul>
+    </section>
+
+    <section id="mengatasi" class="panel">
+      <h2>Cara Mengatasi</h2>
+      <ul class="simple-list">
+        <li>Konsultasi dengan psikolog atau psikiater.</li>
+        <li>Terapi perilaku kognitif atau konseling.</li>
+        <li>Menulis jurnal atau meditasi.</li>
+        <li>Meningkatkan dukungan sosial.</li>
+        <li>Berpartisipasi dalam kegiatan positif.</li>
+      </ul>
+    </section>
+
+    <section id="angket" class="panel">
+      <div class="panel-head">
+        <h2>Tes Kesehatan Mental</h2>
+        <button id="toggle-test-btn" class="btn-outline" aria-expanded="false">Mulai Tes ▾</button>
+      </div>
+
+      <div id="test-area" class="card" hidden>
+        <div class="tabs" role="tablist" aria-label="Pilih tes">
+          <button class="tab active" role="tab" aria-selected="true" data-test="stres">Tes Stres (15)</button>
+          <button class="tab" role="tab" data-test="kecemasan">Tes Kecemasan (10)</button>
+          <button class="tab" role="tab" data-test="kebahagiaan">Tes Kebahagiaan (8)</button>
+          <button class="tab" role="tab" data-test="keseimbangan">Tes Keseimbangan (12)</button>
+        </div>
+
+        <div class="panels">
+          <!-- panels will be populated by script -->
+        </div>
+
+        <div id="hasil-area" class="result-card" hidden aria-live="polite">
+          <div class="result-row">
+            <div class="emoji" id="hasil-emoji">🙂</div>
+            <div class="result-text">
+              <h3 id="hasil-title">Hasil Tes</h3>
+              <p id="hasil-score" class="score"></p>
+              <p id="hasil-interpretasi" class="interpret"></p>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="saveLocal" class="btn">Simpan Hasil</button>
+            <button id="downloadResult" class="btn ghost">Download</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotes" class="panel">
+      <h2>Ruang Cerita</h2>
+
+      <div class="story-wrap">
+        <form id="story-form" class="story-form" aria-label="Form kirim cerita">
+          <label for="topic-select">Pilih Topik</label>
+          <select id="topic-select" required>
+            <option value="">-- Pilih Topik --</option>
+            <option value="pribadi">Masalah Pribadi</option>
+            <option value="pekerjaan">Pekerjaan / Pendidikan</option>
+            <option value="keluarga">Keluarga</option>
+            <option value="hubungan">Hubungan</option>
+            <option value="umum">Umum</option>
+          </select>
+
+          <label for="story-textarea">Ceritamu</label>
+          <textarea id="story-textarea" rows="6" placeholder="Bagikan apa yang kamu rasakan..." required></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Kirim Cerita</button>
+            <button type="button" id="clearStories" class="btn ghost">Hapus Semua</button>
+          </div>
+        </form>
+
+        <aside class="stories-list card" aria-label="Daftar cerita tersimpan">
+          <h3>Daftar Cerita</h3>
+          <div id="stories-list">
+            <p class="muted">Belum ada cerita tersimpan.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div id="response-message" class="response-card card" hidden>
+        <h4 id="response-title"></h4>
+        <p id="response-text"></p>
+        <div class="response-actions">
+          <button id="close-response" class="btn ghost">Tutup</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Kesehatan Mental • Dibuat dengan 💜</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js" defer></script>
+</body>
+</html>
